@@ -512,7 +512,7 @@ export default function App() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
                 {/* Primary Anchor Plate */}
                 <div
-                  onClick={() => openLightbox(HERO_PLATES.primary.plateId)}
+                  // onClick={() => openLightbox(HERO_PLATES.primary.plateId)}
                   className="lg:col-span-8 group relative bg-moss-deep overflow-hidden min-h-[440px] lg:min-h-[580px] flex flex-col justify-between rounded-[2px] border border-[#1F382B]/30 cursor-pointer"
                 >
                   <div className="absolute inset-0 z-0">
@@ -553,9 +553,9 @@ export default function App() {
                 <div className="lg:col-span-4 flex flex-col gap-6">
                   {/* Tile 1 */}
                   <div
-                    onClick={() =>
-                      openLightbox(HERO_PLATES.secondaryTop.plateId)
-                    }
+                    // onClick={() =>
+                    //   openLightbox(HERO_PLATES.secondaryTop.plateId)
+                    // }
                     className="group relative bg-moss-deep overflow-hidden flex-1 min-h-[260px] flex flex-col justify-end p-6 rounded-[2px] border border-[#1F382B]/30 cursor-pointer"
                   >
                     <div className="absolute inset-0 z-0 ">
@@ -583,9 +583,9 @@ export default function App() {
 
                   {/* Tile 2 */}
                   <div
-                    onClick={() =>
-                      openLightbox(HERO_PLATES.secondaryBottom.plateId)
-                    }
+                    // onClick={() =>
+                    //   openLightbox(HERO_PLATES.secondaryBottom.plateId)
+                    // }
                     className="group relative bg-moss-deep overflow-hidden flex-1 min-h-[260px] flex flex-col justify-end p-6 rounded-[2px] border border-[#1F382B]/30 cursor-pointer"
                   >
                     <div className="absolute inset-0 z-0">
@@ -736,16 +736,10 @@ export default function App() {
                         referrerPolicy="no-referrer"
                       />
                       <div className="absolute inset-0 bg-[#0D1F17]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
-                        <span className="text-[11px] tracking-ultra uppercase font-semibold text-white bg-moss-dark/85 px-3 py-1.5 backdrop-blur-sm border border-ochre/30 flex items-center gap-1.5">
-                          <span className="material-symbols-outlined text-[13px] text-ochre">
-                            visibility
-                          </span>{" "}
-                          Inspect Plate
-                        </span>
+                        
+                          
                       </div>
-                      <span className="absolute top-3 left-3 bg-white/95 text-moss-dark border border-earth px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase">
-                        {plate.plateNumber}
-                      </span>
+                      
                     </div>
                     <div className="pt-4 space-y-1">
                       <div className="flex items-center justify-between text-[11px] uppercase tracking-ultra text-on-surface-variant font-medium">
@@ -1429,7 +1423,7 @@ export default function App() {
             </button>
 
             {/* Left: Image Viewer */}
-            <div className="lg:w-7/12 bg-moss-deep flex items-center justify-center p-6 min-h-[300px] lg:min-h-[520px] relative">
+            <div className="lg:w-7/12 bg-white flex items-center justify-center p-1 min-h-[300px] lg:min-h-[520px] relative">
               <div className="relative w-full h-full flex items-center justify-center">
                 <img
                   className="w-full h-full max-h-[75vh] w-auto max-w-full object-contain object-center transition-all duration-300"
@@ -1441,20 +1435,13 @@ export default function App() {
                   }
                   referrerPolicy="no-referrer"
                 />
-                <span className="absolute bottom-2 left-2 bg-moss-deep/90 text-secondary-fixed px-2.5 py-1 text-[10px] uppercase font-semibold tracking-ultra border border-ochre/30">
-                  {selectedPlate.plateTag}
+                <span className="absolute bottom-2 left-2 bg-moss-deep/90 text-secondary-fixed px-2.5 py-1 text-[10px]  font-semibold tracking-ultra border border-ochre/30">
+                  ©.naledi
                 </span>
 
                 {/* Prev / Next Plate Controls */}
                 <div className="absolute bottom-2 right-2 flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setUseMasterPlateView(!useMasterPlateView)}
-                    className="px-2.5 py-1 bg-moss-deep/90 text-white/80 hover:text-secondary-fixed text-[10px] uppercase tracking-wider border border-white/15 cursor-pointer"
-                    title="Toggle Darkroom Contact Sheet Proof"
-                  >
-                    {useMasterPlateView ? "Plate Scan" : "Darkroom Proof"}
-                  </button>
+                  
                   <button
                     type="button"
                     onClick={() => navigateLightbox("prev")}
@@ -1479,96 +1466,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right: Details & Metadata */}
-            <div className="lg:w-5/12 p-6 lg:p-8 flex flex-col justify-between overflow-y-auto space-y-6 bg-parchment">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between text-[11px] uppercase tracking-ultra text-on-surface-variant font-medium pr-8">
-                  <span className="text-terracotta font-semibold">
-                    {selectedPlate.fullCategory}
-                  </span>
-                  <span>{selectedPlate.fullDate}</span>
-                </div>
-                <h3 className="text-2xl font-bold tracking-tight text-primary leading-tight">
-                  {selectedPlate.title}
-                </h3>
-                <p className="text-[12px] uppercase tracking-wider text-on-surface-variant/80 font-medium">
-                  {selectedPlate.location}
-                </p>
-                <p className="text-[14px] text-on-surface leading-relaxed pt-2 font-normal">
-                  {selectedPlate.fullDesc}
-                </p>
-              </div>
-
-              {/* Optical Exposure Minimalist Specs in Warm Linen Card */}
-              <div className="p-4 bg-parchment-low space-y-2 text-[12px] rounded-[2px] border border-earth">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-ultra font-semibold text-terracotta flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[12px]">
-                      camera
-                    </span>{" "}
-                    Optical &amp; Herbarium Index
-                  </span>
-                  <span className="text-[10px] font-medium text-on-surface-variant">
-                    {selectedPlate.editionStatus}
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-on-surface-variant font-medium pt-1">
-                  <div>
-                    Camera:{" "}
-                    <span className="text-primary font-semibold block">
-                      {selectedPlate.body}
-                    </span>
-                  </div>
-                  <div>
-                    Optic:{" "}
-                    <span className="text-primary font-semibold block">
-                      {selectedPlate.lens}
-                    </span>
-                  </div>
-                  <div>
-                    Exposure:{" "}
-                    <span className="text-primary font-semibold block">
-                      {selectedPlate.exp}
-                    </span>
-                  </div>
-                  <div>
-                    ISO:{" "}
-                    <span className="text-primary font-semibold block">
-                      {selectedPlate.iso}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="flex items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  className="flex-1 px-4 py-2.5 bg-moss-dark text-white text-[11px] uppercase tracking-ultra font-semibold hover:bg-moss-deep hover:text-secondary-fixed transition-colors rounded-[2px] flex items-center justify-center gap-2 cursor-pointer"
-                  // onClick={() => handleSupportPlate(selectedPlate)}
-                >
-                  <span className="material-symbols-outlined text-[14px]">
-                    volunteer_activism
-                  </span>{" "}
-                  Support This Work
-                </button>
-                <button
-                  type="button"
-                  className="px-3 py-2.5 border border-on-surface/20 text-primary text-[11px] uppercase tracking-ultra font-semibold hover:bg-parchment-low transition-colors rounded-[2px] flex items-center gap-1 cursor-pointer"
-                  onClick={() =>
-                    copyToClipboard(
-                      `${window.location.origin}/#plate-${selectedPlate.id}`,
-                      `${selectedPlate.plateNumber} URL`,
-                    )
-                  }
-                >
-                  <span className="material-symbols-outlined text-[16px]">
-                    share
-                  </span>{" "}
-                  Share
-                </button>
-              </div>
-            </div>
+           
           </div>
         </div>
       )}
