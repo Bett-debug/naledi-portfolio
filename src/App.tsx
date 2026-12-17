@@ -816,7 +816,7 @@ export default function App() {
                   <div className="p-6 bg-parchment-low space-y-4 rounded-[2px] border border-earth">
                     <div className="flex items-center justify-between border-b border-earth pb-2">
                       <span className="text-[11px] font-semibold tracking-ultra uppercase text-primary block">
-                        Field Herbarium &amp; Pelican Loadout
+                        gear
                       </span>
                       <span className="material-symbols-outlined text-[16px] text-terracotta">
                         potted_plant
@@ -824,145 +824,24 @@ export default function App() {
                     </div>
                     <div className="space-y-2.5 text-[12px] text-on-surface-variant font-medium">
                       <div className="flex justify-between border-b border-earth pb-1.5">
-                        <span>Hasselblad X2D 100C</span>
+                        <span>Sony A7 III</span>
                         <span className="text-primary font-semibold">
                           100MP Medium Format
                         </span>
                       </div>
-                      <div className="flex justify-between border-b border-earth pb-1.5">
-                        <span>Leica SL2-S System</span>
-                        <span className="text-primary font-semibold">
-                          Live Low-Light
-                        </span>
-                      </div>
+                      
                       <div className="flex justify-between border-b border-earth pb-1.5">
                         <span>Primes Kit</span>
                         <span className="text-primary font-semibold">
-                          35mm / 50mm / 90mm
+                          50mm 
                         </span>
                       </div>
-                      <div className="flex justify-between">
-                        <span>Strobes &amp; Mobile Solar Rig</span>
-                        <span className="text-primary font-semibold">
-                          Profoto B10X / Tentacle Sync
-                        </span>
-                      </div>
+                      
                     </div>
                   </div>
                 </div>
 
-                {/* Right Column: Monograph Essay */}
-                <div className="lg:col-span-7 space-y-8">
-                  <div className="space-y-3">
-                    <span className="text-[11px] uppercase tracking-ultra font-semibold text-terracotta flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[14px]">
-                        psychology
-                      </span>{" "}
-                      Ethos &amp; Optical Approach
-                    </span>
-                    <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-primary leading-tight">
-                      The Rhythm of the Stage &amp; The Solitude of the Track.
-                    </h2>
-                  </div>
-
-                  <div className="space-y-6 text-[15px] sm:text-[16px] text-on-surface leading-relaxed font-normal">
-                    <p>
-                      There is a shared heartbeat between a vocalist
-                      surrendering to thirty thousand voices in Nairobi’s
-                      midnight air and an off-road rider carving loose red shale
-                      along the spine of the Great Rift Valley. Both are states
-                      of total velocity. In neither moment can the camera ask
-                      for a second take.
-                    </p>
-                    <p className="text-on-surface-variant">
-                      For a decade, my photographic discipline has refused the
-                      safety of studio borders. To capture authentic kinetic
-                      presence, one must run alongside the dust plume. When
-                      documenting stadium tours, I do not shoot from the
-                      cordoned press trench after three songs; I remain behind
-                      the drummer’s monitor until the final chord decays into
-                      silence.
-                    </p>
-
-                    {/* Minimalist Pullquote with Warm Terracotta Border */}
-                    <blockquote className="p-6 border-l-3 border-terracotta bg-parchment-low my-6 rounded-r-[2px] border border-l-0 border-earth">
-                      <p className="text-lg sm:text-xl font-medium tracking-tight text-primary leading-snug">
-                        “Great documentation does not flatter its subject; it
-                        honors the heat, the sweat, the decibels, and the
-                        silence that follows.”
-                      </p>
-                      <cite className="block mt-3 text-[11px] font-semibold tracking-ultra uppercase text-terracotta not-italic flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />{" "}
-                        Samuel Kiplangat, Monograph Note
-                      </cite>
-                    </blockquote>
-
-                    <p className="text-on-surface-variant">
-                      Whether handling an exclusive commercial campaign in
-                      volcanic calderas or capturing analog acoustic sessions
-                      for East Africa’s vanguard jazz instrumentalists, my
-                      optical setup prioritizes raw truth: tactile natural grain
-                      over digital sterility, atmospheric flare over clinical
-                      suppression.
-                    </p>
-                  </div>
-
-                  {/* Refined Editorial Mastheads with Earthy Clay Tiles */}
-                  <div className="pt-6 space-y-3">
-                    <span className="text-[11px] font-semibold tracking-ultra uppercase text-on-surface-variant block">
-                      Selected Monograph Commissions
-                    </span>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                      {MASTHEAD_COMMISSIONS.map((item: {
-                        name: string;
-                        issue: string;
-                        year: number;
-                        summary: string;
-                      }) => (
-                        <button
-                          key={item.name}
-                          type="button"
-                          onClick={() => {
-                            setActiveMasthead(
-                              activeMasthead?.name === item.name ? null : item,
-                            );
-                            showToast(
-                              `${item.name} — ${item.issue} (${item.year})`,
-                            );
-                          }}
-                          className={`py-3 px-2 bg-parchment-low border text-primary text-[12px] font-semibold uppercase tracking-wider hover:border-terracotta transition-colors cursor-pointer ${
-                            activeMasthead?.name === item.name
-                              ? "border-terracotta bg-parchment-mid/60"
-                              : "border-earth"
-                          }`}
-                        >
-                          {item.name}
-                        </button>
-                      ))}
-                    </div>
-                    {activeMasthead && (
-                      <div className="p-4 bg-parchment-low border border-earth rounded-[2px] flex items-start justify-between gap-4 text-left transition-all">
-                        <div className="space-y-1">
-                          <div className="text-[10px] font-semibold uppercase tracking-ultra text-terracotta">
-                            {activeMasthead.name} · {activeMasthead.year} —{" "}
-                            {activeMasthead.issue}
-                          </div>
-                          <p className="text-[13px] text-on-surface-variant">
-                            {activeMasthead.summary}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setActiveMasthead(null)}
-                          className="text-xs text-on-surface-variant hover:text-primary cursor-pointer"
-                          aria-label="Close commission preview"
-                        >
-                          ✕
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
+                
               </div>
             </div>
           </section>
@@ -1184,7 +1063,7 @@ export default function App() {
                   >
                     <div>
                       <h4 className="text-[14px] font-semibold text-white tracking-tight group-hover:text-secondary-fixed transition-colors">
-                        Instagram @samuel.kiplangat.lens
+                        Instagram @sam.bettt
                       </h4>
                       <p className="text-[12px] text-white/50">
                         Raw darkroom scans, daily field rolls &amp; stories
@@ -1402,74 +1281,69 @@ export default function App() {
 
       {/* Lightbox Modal: Minimalist Inspection Window with Earthy Botanical Framing */}
       {selectedPlate && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 lg:p-10 transition-opacity duration-300"
-          id="lightbox-modal"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeLightbox();
-          }}
-        >
-          <div className="relative w-full max-w-5xl bg-parchment text-primary shadow-2xl flex flex-col lg:flex-row overflow-hidden rounded-[2px] max-h-[120vh] border border-earth">
-            {/* Close */}
-            <button
-              type="button"
-              aria-label="Close modal"
-              className="absolute top-4 right-4 z-20 w-8 h-8 bg-moss-dark text-white hover:bg-terracotta hover:text-white transition-colors flex items-center justify-center rounded-[2px] cursor-pointer"
-              onClick={closeLightbox}
-            >
-              <span className="material-symbols-outlined text-[18px]">
-                close
-              </span>
-            </button>
+  <div
+    className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 lg:p-10 transition-opacity duration-300"
+    id="lightbox-modal"
+    onClick={(e) => {
+      if (e.target === e.currentTarget) closeLightbox();
+    }}
+  >
+    {/* Close Button */}
+    <button
+      type="button"
+      aria-label="Close modal"
+      className="fixed top-4 right-4 z-50 w-8 h-8 bg-moss-dark text-white hover:bg-terracotta hover:text-white transition-colors flex items-center justify-center rounded-[2px] cursor-pointer"
+      onClick={closeLightbox}
+    >
+      <span className="material-symbols-outlined text-[18px]">close</span>
+    </button>
 
-            {/* Left: Image Viewer */}
-            <div className="lg:w-7/12 bg-white flex items-center justify-center p-1 min-h-[300px] lg:min-h-[520px] relative">
-              <div className="relative w-full h-full flex items-center justify-center">
-                <img
-                  className="w-full h-full max-h-[75vh] w-auto max-w-full object-contain object-center transition-all duration-300"
-                  alt={selectedPlate.alt}
-                  src={
-                    useMasterPlateView
-                      ? DEFAULT_LIGHTBOX_IMAGE
-                      : selectedPlate.imageUrl
-                  }
-                  referrerPolicy="no-referrer"
-                />
-                <span className="absolute bottom-2 left-2 bg-moss-deep/90 text-secondary-fixed px-2.5 py-1 text-[10px]  font-semibold tracking-ultra border border-ochre/30">
-                  ©.naledi
-                </span>
+    {/* Thin White Frame */}
+    <div className="relative bg-white p-2 shadow-2xl rounded-[2px] inline-block">
+      <div className="relative flex items-center justify-center">
+        <img
+          className="max-h-[85vh] max-w-[90vw] w-auto h-auto object-contain object-center transition-all duration-300 block"
+          alt={selectedPlate.alt}
+          src={
+            useMasterPlateView
+              ? DEFAULT_LIGHTBOX_IMAGE
+              : selectedPlate.imageUrl
+          }
+          referrerPolicy="no-referrer"
+        />
 
-                {/* Prev / Next Plate Controls */}
-                <div className="absolute bottom-2 right-2 flex items-center gap-1.5">
-                  
-                  <button
-                    type="button"
-                    onClick={() => navigateLightbox("prev")}
-                    aria-label="Previous plate"
-                    className="w-7 h-7 bg-moss-deep/90 text-white hover:text-secondary-fixed border border-white/15 flex items-center justify-center cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-[15px]">
-                      chevron_left
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigateLightbox("next")}
-                    aria-label="Next plate"
-                    className="w-7 h-7 bg-moss-deep/90 text-white hover:text-secondary-fixed border border-white/15 flex items-center justify-center cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-[15px]">
-                      chevron_right
-                    </span>
-                  </button>
-                </div>
-              </div>
-            </div>
+        {/* Watermark */}
+        <span className="absolute bottom-2 left-2 bg-moss-deep/90 text-secondary-fixed px-2.5 py-1 text-[10px] font-semibold tracking-ultra border border-ochre/30">
+          ©.naledi
+        </span>
 
-           
-          </div>
+        {/* Prev / Next Plate Controls */}
+        <div className="absolute bottom-2 right-2 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => navigateLightbox("prev")}
+            aria-label="Previous plate"
+            className="w-7 h-7 bg-moss-deep/90 text-white hover:text-secondary-fixed border border-white/15 flex items-center justify-center cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[15px]">
+              chevron_left
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => navigateLightbox("next")}
+            aria-label="Next plate"
+            className="w-7 h-7 bg-moss-deep/90 text-white hover:text-secondary-fixed border border-white/15 flex items-center justify-center cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[15px]">
+              chevron_right
+            </span>
+          </button>
         </div>
-      )}
+      </div>
+    </div>
+  </div>
+)}
 
       {/* Commission / Print Dispatch Modal */}
       {commissionModalOpen && (
